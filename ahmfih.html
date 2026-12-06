@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jazan University - Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    .auth-screen {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 850px;
+      padding: 20px;
+    }
+
+    .form-card {
+      background: #ffffff;
+      width: 340px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border: 1px solid #e0e0e0;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #3b28cc, #7b2cbf);
+      color: #ffffff;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .card-header h2 {
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .card-header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .form-card form {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-card label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #444;
+      margin-bottom: 5px;
+    }
+
+    .form-card input {
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-card input:focus {
+      border-color: #6d28d9;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #3b28cc, #7b2cbf);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    .container {
+      display: none;
+      width: 900px;
+      border: 1px solid #999;
+      background-color: #fff;
+    }
+
+    .top-bar {
+      display: flex;
+      height: 32px;
+      line-height: 32px;
+      font-size: 13px;
+    }
+
+    .top-bar .date-box {
+      width: 30%;
+      background-color: #2e7d32;
+      color: #fff;
+      padding-left: 10px;
+    }
+
+    .top-bar .login-box {
+      width: 40%;
+      background-color: #fff59d;
+      text-align: center;
+    }
+
+    .top-bar .login-box a {
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .top-bar .search-box {
+      width: 30%;
+      background-color: #4caf50;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 4px;
+    }
+
+    .top-bar .search-box input {
+      width: 72%;
+      height: 22px;
+      padding: 2px 6px;
+      border: 1px solid #ccc;
+      font-size: 11px;
+    }
+
+    .top-bar .search-box button {
+      width: 28%;
+      height: 22px;
+      background-color: #1b5e20;
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .search-result-bar {
+      display: none;
+      padding: 8px 15px;
+      background-color: #f1f8e9;
+      border-bottom: 1px solid #ccc;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .banner-area {
+      width: 100%;
+      height: 190px;
+      background-color: #e0e0e0;
+      overflow: hidden;
+    }
+
+    .banner-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .navbar {
+      display: flex;
+      height: 30px;
+      line-height: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #000;
+      border-right: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .nav-about    { width: 18%; background-color: #80e27e; }
+    .nav-programs { width: 22%; background-color: #00897b; color: #fff; }
+    .nav-faculty  { width: 24%; background-color: #00695c; color: #fff; }
+    .nav-events   { width: 18%; background-color: #ffb74d; }
+    .nav-contact  { width: 18%; background-color: #fff176; border-right: none; }
+
+    .content-area {
+      display: flex;
+      min-height: 360px;
+    }
+
+    .sidebar {
+      width: 25%;
+      background-color: #4dd0e1;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .sidebar img {
+      width: 100%;
+      max-width: 150px;
+      height: auto;
+      border-radius: 8px;
+      background-color: #ffffff;
+      padding: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .main-content {
+      width: 75%;
+      background-color: #ab47bc;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-content img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-screen" id="authScreen">
+
+    <div class="form-card">
+      <div class="card-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account to continue</p>
+      </div>
+      <form onsubmit="enterWebsite(event)">
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
+
+        <button type="submit" class="btn-submit">Sign In</button>
+      </form>
+    </div>
+
+    <div class="form-card">
+      <div class="card-header">
+        <h2>Sign Up</h2>
+        <p>Create a new account</p>
+      </div>
+      <form onsubmit="enterWebsite(event)">
+        <label>Name</label>
+        <input type="text" placeholder="Name" required>
+
+        <label>Email</label>
+        <input type="email" placeholder="Email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Password" required>
+
+        <button type="submit" class="btn-submit">CREATE ACCOUNT</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="container" id="websiteContainer">
+
+    <div class="top-bar">
+      <div class="date-box">September 17, 2026</div>
+      <div class="login-box"><a onclick="backToLogin()">Login (Sign Out)</a></div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Enter search keyword...">
+        <button type="button" onclick="searchSite()">Search</button>
+      </div>
+    </div>
+
+    <div id="searchResultBar" class="search-result-bar"></div>
+
+    <div class="banner-area">
+      <img src="WhatsApp Image 2026-09-17 at 9.45.12 AM (2).jpeg" alt="Multimedia and Web Technologies Banner">
+    </div>
+
+    <div class="navbar">
+      <a href="#" class="nav-item nav-about">About</a>
+      <a href="#" class="nav-item nav-programs">Programs</a>
+      <a href="#" class="nav-item nav-faculty">Faculty</a>
+      <a href="#" class="nav-item nav-events">Events</a>
+      <a href="#" class="nav-item nav-contact">Contact Us</a>
+    </div>
+
+    <div class="content-area">
+      <div class="sidebar">
+        <img src="WhatsApp Image 2026-09-17 at 9.45.12 AM (1).jpeg" alt="Jazan University Logo">
+      </div>
+
+      <div class="main-content">
+        <img src="WhatsApp Image 2026-09-17 at 9.45.12 AM.jpeg" alt="Jazan University Gate">
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function enterWebsite(event) {
+      event.preventDefault();
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("websiteContainer").style.display = "block";
+    }
+
+    function backToLogin() {
+      document.getElementById("websiteContainer").style.display = "none";
+      document.getElementById("authScreen").style.display = "flex";
+    }
+
+    function searchSite() {
+      var keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      var resultBar = document.getElementById("searchResultBar");
+
+      if (keyword === "") {
+        resultBar.style.display = "block";
+        resultBar.style.color = "#d84315";
+        resultBar.innerText = "Please enter a keyword to search.";
+        return;
+      }
+
+      var searchableItems = [];
+      var navLinks = document.querySelectorAll(".navbar a");
+      navLinks.forEach(function(link) {
+        searchableItems.push(link.innerText.trim());
+      });
+
+      var images = document.querySelectorAll("img");
+      images.forEach(function(img) {
+        if (img.alt) {
+          searchableItems.push(img.alt.trim());
+        }
+      });
+
+      searchableItems.push("Jazan University", "Multimedia and Web Technologies", "MWD212");
+
+      var matches = searchableItems.filter(function(item) {
+        return item.toLowerCase().includes(keyword);
+      });
+
+      resultBar.style.display = "block";
+      if (matches.length > 0) {
+        resultBar.style.color = "#2e7d32";
+        resultBar.innerText = "Matching items found: " + matches.join(" | ");
+      } else {
+        resultBar.style.color = "#c62828";
+        resultBar.innerText = "Not found";
+      }
+    }
+  </script>
+
+</body>
+</html>
